@@ -68,6 +68,7 @@ public class ShadowStaticMod {
         MinecraftForge.EVENT_BUS.register(new TvBaseBuilder());
         MinecraftForge.EVENT_BUS.register(new MonsterChatHandler());
         MinecraftForge.EVENT_BUS.register(new StaticSimulationHandler());
+        MinecraftForge.EVENT_BUS.register(new StaticAiBrain());
 
         DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> {
             modBus.addListener(ClientVoidEffects::onRegisterDimEffects);

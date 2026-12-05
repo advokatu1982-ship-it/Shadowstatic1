@@ -131,59 +131,9 @@ public class MonsterChatHandler {
                 StaticSimulationHandler.trapPlayerInSimulation(player);
                 return;
             }
-        } else if (containsAny(lower, "кто ты", "что ты", "имя", "ты кто", "who")) {
-            reply = "я был... " + victimName + "... пока экран не стёр моё лицо... стадия " + (stage + 1) + "...";
-            entity.getNavigation().stop();
-            entity.lookAt(EntityAnchorArgument.Anchor.EYES, player.getEyePosition());
-            player.addEffect(new MobEffectInstance(MobEffects.DARKNESS, 60, 0, false, false));
-        } else if (containsAny(lower, "выход", "зеркало", "пульт", "уйти", "сбежать", "выбраться")) {
-            reply = "зеркало треснуло... ищи Врата с Кафедрами под Мега-экраном... или тайный сундук наверху...";
-            entity.getNavigation().stop();
-            entity.lookAt(EntityAnchorArgument.Anchor.EYES, player.getEyePosition());
-            level.sendParticles(ParticleTypes.PORTAL, entity.getX(), entity.getY() + 1.2, entity.getZ(), 25, 0.4, 0.8, 0.4, 0.1);
-        } else if (containsAny(lower, "база", "экран", "тв", "телевизор", "сигнал", "кафедра", "протокол")) {
-            reply = "ОНИ смотрят на тебя сквозь " + glitchWord + "... на самом верху спрятан Протокол... берегись Стражей...";
-            entity.lookAt(EntityAnchorArgument.Anchor.EYES, player.getEyePosition());
-        } else if (containsAny(lower, "страж", "охран", "робот", "монстр")) {
-            reply = "Стражи заперты здесь навсегда... они никого не выпустят из Пустоты...";
-            entity.getNavigation().stop();
-        } else if (containsAny(lower, "помоги", "страшно", "спаси", "боюсь", "не трогай")) {
-            reply = "беги, пока помехи не переписали тебя... " + glitchWord + "...";
-            teleportBehindPlayer(level, player, entity, rand);
-        } else if (containsAny(lower, "убью", "сдохни", "умри", "враг", "атак", "бей")) {
-            reply = "боль... помехи... ты останешься здесь навсегда...";
-            entity.setTarget(player);
-            player.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, 50, 0, false, false));
-            level.playSound(null, player.blockPosition(), SoundEvents.ENDERMAN_SCREAM, SoundSource.HOSTILE, 1.0F, 0.5F);
-        } else if (isQuestionText(raw, lower)) {
-            String[] questionHints = {
-                    "спрашиваешь про «" + glitchWord + "»?.. загляни в сундук на верхней площадке, там всё записано...",
-                    "тише... не спрашивай вслух про «" + glitchWord + "»... Кафедра у Врат знает команды переноса...",
-                    "почему?.. потому что мы застряли между кадрами... стадия " + (stage + 1) + "... слышишь гул экрана?.."
-            };
-            reply = questionHints[rand.nextInt(questionHints.length)];
-            entity.getNavigation().stop();
-            entity.lookAt(EntityAnchorArgument.Anchor.EYES, player.getEyePosition());
-            player.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 50, 0, false, false));
-            level.playSound(null, entity.blockPosition(), SoundEvents.AMBIENT_CAVE.get(), SoundSource.HOSTILE, 0.9F, 0.55F);
-        } else if (containsAny(lower, "привет", "ку", "хай", "здаров", "hello", "hi")) {
-            reply = "т-ты... слышишь меня?.. я всё ещё внутри " + glitchWord + "... не смотри в экран...";
-            entity.lookAt(EntityAnchorArgument.Anchor.EYES, player.getEyePosition());
-            level.playSound(null, entity.blockPosition(), SoundEvents.AMBIENT_CAVE.get(), SoundSource.HOSTILE, 0.9F, 0.6F);
-        } else {
-            String[] fallbacks = {
-                    "ш-ш-ш... «" + glitchWord + "»... твой голос уже записан на плёнку...",
-                    "повтори... частота рвётся... «" + glitchWord + "»... мы заперты за стеклом...",
-                    "твой сигнал слишком яркий... «" + glitchWord + "»... оглянись..."
-            };
-            reply = fallbacks[rand.nextInt(fallbacks.length)];
-            if (rand.nextFloat() < 0.35F) {
-                teleportBehindPlayer(level, player, entity, rand);
-            }
         }
-
-        String formatted = "§5[▓▒░ " + victimName + " ░▒▓] §d" + reply;
-        player.sendSystemMessage(Component.literal(formatted));
+        StaticAiBrain.askStatic(player, entity, raw);
+        return;
     }
     private static final Map<UUID, Integer> GUARDIAN_INSULT_COUNTS = new ConcurrentHashMap<>();
     private static final Map<UUID, Long> GUARDIAN_LAST_INSULT_TIME = new ConcurrentHashMap<>();

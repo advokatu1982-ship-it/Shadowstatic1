@@ -18,8 +18,7 @@ public class VoidSpawnerHandler {
         if (sp.tickCount % 300 != 0) return;
 
         AABB area = sp.getBoundingBox().inflate(48.0);
-        List<WanderingStaticEntity> statics = level.getEntitiesOfClass(WanderingStaticEntity.class, area);
-        if (statics.isEmpty()) {
+        if (level.getEntities(ModEntities.WANDERING_STATIC.get(), e -> e.isAlive()).isEmpty()) {
             double angle = level.random.nextDouble() * Math.PI * 2;
             double dist = 16.0 + level.random.nextDouble() * 10.0;
             WanderingStaticEntity mob = ModEntities.WANDERING_STATIC.get().create(level);

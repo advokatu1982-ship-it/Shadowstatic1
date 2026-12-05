@@ -87,6 +87,16 @@ public class WanderingStaticEntity extends Monster implements GeoEntity {
         super.tick();
         if (teleportAnimTicks > 0) teleportAnimTicks--;
         if (!this.level().isClientSide) {
+            if (this.level() instanceof ServerLevel sl) {
+                StaticAiBrain.onStaticTick(this, sl);
+            }
+            if (this.getTarget() instanceof Player tp) {
+                boolean provoked = this.getLastHurtByMob() == tp;
+                if (StaticAiBrain.isTruceActive(tp.getUUID()) || (!provoked && !StaticAiBrain.isAct2Unlocked(tp.getUUID()))) {
+                    this.setTarget(null);
+                    this.getNavigation().stop();
+                }
+            }
             voidPresenceTicks++;
             int newStage = voidPresenceTicks > 5400 ? 3 : (voidPresenceTicks > 3000 ? 2 : (voidPresenceTicks > 1200 ? 1 : 0));
             if (newStage != getDeformStage()) {
