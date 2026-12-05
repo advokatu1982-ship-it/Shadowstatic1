@@ -1,0 +1,17 @@
+{
+  "type": "shadowstatic:tv_void",
+  "generator": {
+    "type": "minecraft:flat",
+    "settings": {
+      "biome": "shadowstatic:void_plains",
+      "lakes": false,
+      "features": false,
+      "layers": [
+        { "block": "minecraft:bedrock", "height": 1 },
+        { "block": "minecraft:deepslate", "height": 4 },
+        { "block": "minecraft:black_concrete", "height": 1 }
+      ],
+      "structure_overrides": []
+    }
+  }
+}

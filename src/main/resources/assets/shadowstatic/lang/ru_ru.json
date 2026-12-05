@@ -1,0 +1,16 @@
+{
+  "itemGroup.shadowstatic": "Shadow Static: Теневое Измерение",
+  "item.shadowstatic.tv_remote": "Пульт ТВ-мена",
+  "item.shadowstatic.void_mirror": "Зеркальце-навигатор",
+  "item.shadowstatic.tv_access_key": "Ключ доступа ТВ-менов",
+  "item.shadowstatic.lore_chip": "Повреждённый чип памяти",
+  "block.shadowstatic.embedded_monitor": "Вросший монитор аванпоста",
+  "block.shadowstatic.void_terminal": "Терминал-шлюз ТВ-менов",
+  "block.shadowstatic.command_lectern": "Кафедра Врат ТВ-менов",
+  "block.shadowstatic.flickering_tv": "Мигающий телевизор",
+  "block.shadowstatic.mega_screen_block": "Секция Мега-экрана",
+  "item.shadowstatic.wandering_static_spawn_egg": "Яйцо призыва: Блуждающая Статика",
+  "item.shadowstatic.tv_guardian_spawn_egg": "Яйцо призыва: ТВ-Страж",
+  "entity.shadowstatic.wandering_static": "Блуждающая Статика",
+  "entity.shadowstatic.tv_guardian": "ТВ-Страж"
+}
